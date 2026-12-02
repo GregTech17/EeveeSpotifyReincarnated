@@ -1,4 +1,5 @@
 name: Create IPA Packages
+
 on:
   workflow_dispatch:
     inputs:
@@ -28,9 +29,10 @@ env:
 
 jobs:
   inject:
-  runs-on: [self-hosted, Gregorios-MacBook-Pro-473]
+    runs-on: [self-hosted, Gregorios-MacBook-Pro-473]
     permissions:
       contents: write
+
     steps:
       - uses: actions/checkout@v4
         with:
@@ -108,7 +110,7 @@ jobs:
         run: |
           # "OpeninSafariSpotify" is commonly distributed as OpenSpotifySafariExtension.appex
           EXT_DIR="$RUNNER_TEMP/OpenSpotifySafariExtension"
-          
+
           rm -rf "$EXT_DIR"
           git clone --depth 1 https://github.com/BillyCurtis/OpenSpotifySafariExtension.git "$EXT_DIR"
           EXT_SRC="$EXT_DIR/OpenSpotifySafariExtension.appex"
@@ -119,19 +121,19 @@ jobs:
         run: |
           cd "$(dirname "$OUT_IPA")"
           rm -rf Payload
-          
+
           unzip -q "$(basename "$OUT_IPA")"
           mkdir -p "Payload/Spotify.app/PlugIns"
           rm -rf "Payload/Spotify.app/PlugIns/OpenSpotifySafariExtension.appex"
           cp -R "$OPENSPOTIFY_APPEX" "Payload/Spotify.app/PlugIns/OpenSpotifySafariExtension.appex"
-          
+
           if [ -d "Payload/Spotify.app/com.apple.WatchPlaceholder" ]; then
             rm -rf Payload/Spotify.app/com.apple.WatchPlaceholder
           fi
           if [ -d "Payload/Spotify.app/Watch" ]; then
             rm -rf Payload/Spotify.app/Watch
           fi
-          
+
           zip -qry "$(basename "$OUT_IPA")" Payload
           rm -rf Payload
 
