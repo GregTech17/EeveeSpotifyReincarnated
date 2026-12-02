@@ -1,6 +1,4 @@
-
 name: Create IPA Packages
-runs-on: self-hosted
 on:
   workflow_dispatch:
     inputs:
